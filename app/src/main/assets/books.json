@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "books": [
+    {
+      "id": "tawq-alhamama",
+      "title": "طوق الحمامة في الألفة والآلاف",
+      "author": "ابن حزم الأندلسي",
+      "category": "أدب",
+      "cover": "covers/tawq.jpg",
+      "url": "books/tawq-alhamama.rawi",
+      "verified": true
+    },
+    {
+      "id": "alchemist",
+      "title": "الخيميائي",
+      "author": "باولو كويلو",
+      "category": "رواية",
+      "cover": "covers/alchemist.jpg",
+      "url": "books/alchemist.rawi",
+      "verified": false
+    }
+  ]
+}
