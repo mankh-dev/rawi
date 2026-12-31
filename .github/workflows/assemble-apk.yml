@@ -1,0 +1,30 @@
+name: Assemble APK
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Join the release parts
+        run: |
+          set -e
+          for i in 1 2 3 4; do
+            curl -sSL -o part$i "https://github.com/mankh-dev/rawi/releases/download/v1.8.0/rawi-1.8.0.apk.part$i"
+          done
+          cat part1 part2 part3 part4 > rawi-1.8.0.apk
+          sha256sum rawi-1.8.0.apk
+          ls -l rawi-1.8.0.apk
+
+      - name: Publish the whole APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.8.0-apk rawi-1.8.0.apk \
+            --repo mankh-dev/rawi \
+            --title "RAWI 1.8.0 — APK" \
+            --notes "Signed release APK (versionName 1.8.0, versionCode 8) assembled from the v1.8.0 parts." \
+            --latest
